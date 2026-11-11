@@ -1,0 +1,70 @@
+<form class="filters" (submit)="$event.preventDefault()" aria-label="Search and filter products">
+  <mat-form-field class="search" appearance="outline">
+    <mat-label>Search description or brand</mat-label>
+    <input matInput type="search" [value]="searchText()" (input)="onSearchInput($event)" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Category</mat-label>
+    <mat-select
+      [value]="query().category"
+      (selectionChange)="queryChange.emit({ category: $event.value })"
+    >
+      <mat-option value="all">All categories</mat-option>
+      @for (category of categories; track category) {
+        <mat-option [value]="category">{{ category | titlecase }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Brand</mat-label>
+    <mat-select
+      multiple
+      [value]="query().brands"
+      (selectionChange)="queryChange.emit({ brands: $event.value })"
+    >
+      @for (brand of brandChoices(); track brand) {
+        <mat-option [value]="brand">{{ brand }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Minimum rating</mat-label>
+    <mat-select
+      [value]="query().minRating"
+      (selectionChange)="queryChange.emit({ minRating: $event.value })"
+    >
+      @for (rating of ratingChoices; track rating) {
+        <mat-option [value]="rating">{{
+          rating === 0 ? 'Any rating' : rating + ' stars & up'
+        }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Temperature</mat-label>
+    <mat-select
+      [value]="query().temperature"
+      (selectionChange)="queryChange.emit({ temperature: $event.value })"
+    >
+      <mat-option value="any">Any temperature</mat-option>
+      @for (temperature of temperatures; track temperature) {
+        <mat-option [value]="temperature">{{ temperature | titlecase }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-slide-toggle
+    [checked]="query().hasNutrition"
+    (change)="queryChange.emit({ hasNutrition: $event.checked })"
+  >
+    Has nutrition info
+  </mat-slide-toggle>
+
+  @if (hasActiveFilters()) {
+    <button mat-stroked-button type="button" (click)="clear.emit()">Clear filters</button>
+  }
+</form>

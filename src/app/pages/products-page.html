@@ -1,0 +1,57 @@
+<section class="page">
+  <h1 class="title">Products</h1>
+
+  <app-filter-bar
+    [query]="query()"
+    [brandOptions]="brandOptions()"
+    [hasActiveFilters]="hasFilters()"
+    (queryChange)="onQueryChange($event)"
+    (clear)="onClearFilters()"
+  />
+
+  @if (view() === 'error') {
+    <app-status-views kind="error" [messages]="failures()" (retry)="onRetry()" />
+  } @else {
+    @if (failures().length > 0) {
+      <app-status-views kind="error" [messages]="failures()" (retry)="onRetry()" />
+    }
+
+    <app-result-count [shown]="matching().length" [total]="scope().length" [loading]="!settled()" />
+
+    @switch (view()) {
+      @case ('loading') {
+        <app-status-views kind="loading" [detail]="loadingDetail()" />
+      }
+      @case ('empty') {
+        <app-status-views kind="empty" [canClear]="hasFilters()" (clear)="onClearFilters()" />
+      }
+      @default {
+        <div class="results">
+          <app-brand-summary-table
+            [rows]="brandRows()"
+            [selected]="query().brands"
+            [sort]="query().brandSort"
+            (brandToggle)="onBrandToggle($event)"
+            (sortChange)="onBrandSort($event)"
+          />
+          <div class="products">
+            <app-product-table
+              [rows]="page().rows"
+              [sort]="query().sort"
+              [favoriteKeys]="favoriteKeys()"
+              (sortChange)="onSort($event)"
+              (favoriteToggle)="onFavoriteToggle($event)"
+              (open)="onOpen($event)"
+            />
+            <app-pager
+              [page]="page().page"
+              [pageSize]="query().pageSize"
+              [total]="page().total"
+              (pageChange)="onPageChange($event)"
+            />
+          </div>
+        </div>
+      }
+    }
+  }
+</section>
