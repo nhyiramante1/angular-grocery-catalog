@@ -1,0 +1,81 @@
+<article class="detail">
+  <div class="picture">
+    @if (pictureUrl() && !pictureFailed()) {
+      <img [src]="pictureUrl()" [alt]="product().description" (error)="pictureFailed.set(true)" />
+    } @else {
+      <div class="no-picture">
+        <mat-icon>image_not_supported</mat-icon>
+        <span>No picture available</span>
+      </div>
+    }
+  </div>
+
+  <div class="info">
+    @if (product().brand) {
+      <p class="brand">{{ product().brand }}</p>
+    }
+    <h1 class="name">{{ product().description }}</h1>
+
+    <div class="favorite">
+      <app-favorite-button
+        [isFavorite]="isFavorite()"
+        [subject]="product().description"
+        (toggle)="favoriteToggle.emit()"
+      />
+      <span>{{ isFavorite() ? 'In your favorites' : 'Add to favorites' }}</span>
+    </div>
+
+    <p class="rating">
+      @if (product().rating === null) {
+        No reviews yet
+      } @else {
+        <strong>{{ product().rating | number: '1.1-1' }}</strong> out of 5 &middot;
+        {{ product().reviewCount | number }}
+        {{ product().reviewCount === 1 ? 'review' : 'reviews' }}
+      }
+    </p>
+
+    <dl class="facts">
+      <div>
+        <dt>Category</dt>
+        <dd>{{ product().category | titlecase }}</dd>
+      </div>
+      @if (product().departments.length > 0) {
+        <div>
+          <dt>Department</dt>
+          <dd>{{ product().departments.join(', ') }}</dd>
+        </div>
+      }
+      <div>
+        <dt>Size</dt>
+        <dd>{{ product().size ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>Storage</dt>
+        <dd>{{ product().temperature ? (product().temperature | titlecase) : '—' }}</dd>
+      </div>
+      <div>
+        <dt>Country of origin</dt>
+        <dd>{{ product().countryOrigin ? (product().countryOrigin | titlecase) : '—' }}</dd>
+      </div>
+      <div>
+        <dt>Calories per serving</dt>
+        <dd>
+          {{
+            product().caloriesPerServing === null
+              ? '—'
+              : (product().caloriesPerServing | number: '1.0-0')
+          }}
+        </dd>
+      </div>
+      <div>
+        <dt>Product number</dt>
+        <dd class="mono">{{ product().id }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="nutrition">
+    <app-nutrition-panel [nutrition]="product().nutrition" [ingredients]="product().ingredients" />
+  </div>
+</article>

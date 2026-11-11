@@ -1,0 +1,27 @@
+<section class="page">
+  <a mat-button class="back" routerLink="/products">
+    <mat-icon>arrow_back</mat-icon>
+    Back to products
+  </a>
+
+  @switch (view()) {
+    @case ('loading') {
+      <app-status-views kind="loading" />
+    }
+    @case ('error') {
+      <app-status-views kind="error" [messages]="failures()" (retry)="onRetry()" />
+    }
+    @case ('notFound') {
+      <app-status-views kind="notFound" />
+    }
+    @case ('found') {
+      @if (product(); as found) {
+        <app-product-detail
+          [product]="found"
+          [isFavorite]="isFavorite()"
+          (favoriteToggle)="onFavoriteToggle(found)"
+        />
+      }
+    }
+  }
+</section>
