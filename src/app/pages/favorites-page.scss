@@ -1,0 +1,23 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 8px 0 12px;
+}
+
+.title {
+  margin: 0;
+  font: var(--mat-sys-headline-medium);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.count {
+  margin: 0 0 8px;
+  color: var(--mat-sys-on-surface-variant);
+}

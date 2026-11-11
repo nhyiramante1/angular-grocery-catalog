@@ -1,0 +1,69 @@
+<section class="page">
+  <div class="heading">
+    <h1 class="title">{{ isShared() ? 'Shared favorites' : 'Favorites' }}</h1>
+    <div class="actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="products().length === 0"
+        (click)="onCopyLink()"
+      >
+        <mat-icon>link</mat-icon>
+        Copy link
+      </button>
+      @if (!isShared()) {
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="products().length === 0"
+          (click)="onClearAll()"
+        >
+          <mat-icon>delete_sweep</mat-icon>
+          Clear all
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (isShared()) {
+    <app-shared-list-banner
+      [total]="products().length"
+      [unavailable]="unavailableCount()"
+      [newCount]="newCount()"
+      (addAll)="onAddAll()"
+      (showMine)="onShowMine()"
+    />
+  }
+
+  @if (failures().length > 0) {
+    <app-status-views kind="error" [messages]="failures()" (retry)="onRetry()" />
+  }
+
+  @switch (view()) {
+    @case ('loading') {
+      <app-status-views kind="loading" />
+    }
+    @case ('empty') {
+      <app-status-views kind="noFavorites" [detail]="emptyMessage()" (browse)="onBrowse()" />
+    }
+    @case ('results') {
+      <p class="count">{{ countLabel() }}</p>
+      <app-product-table
+        [rows]="page().rows"
+        [sort]="query().sort"
+        [favoriteKeys]="favoriteKeys()"
+        [removable]="!isShared()"
+        (sortChange)="onSort($event)"
+        (remove)="onRemove($event)"
+        (favoriteToggle)="onFavoriteToggle($event)"
+        (open)="onOpen($event)"
+      />
+      <app-pager
+        [page]="page().page"
+        [pageSize]="query().pageSize"
+        [total]="page().total"
+        (pageChange)="onPageChange($event)"
+      />
+    }
+  }
+</section>
