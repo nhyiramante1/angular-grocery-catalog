@@ -1,6 +1,9 @@
 # Grocery Catalog
 
-A single-page app for browsing about 3,500 real Kroger products, built with **Angular 22, Angular Material and TypeScript** for a course project. Products load one category file at a time from the instructor's data host. You can sort, search and filter them in tables, open any product on its own page, and keep a favorites list that survives a reload and can be shared as a link. Sort, filters, search, category and page all live in the URL, so any view can be bookmarked or shared, and Back and Forward step through changes.
+Built for a Web Development course taught by Prof. Victor Norman, Calvin University, Fall 2026.
+Starter code by Prof. Victor Norman: an empty repository and the product data, which loads from his data host. My work: the whole Angular app, its services, components, pages and tests.
+
+A single-page app for browsing about 3,500 real Kroger products, built with **Angular 22, Angular Material and TypeScript** as a course project. Products load one category file at a time from the instructor's data host. You can sort, search and filter them in tables, open any product on its own page, and keep a favorites list that survives a reload and can be shared as a link. Sort, filters, search, category and page all live in the URL, so any view can be bookmarked or shared, and Back and Forward step through changes.
 
 ## 1. How to run it
 
@@ -100,9 +103,9 @@ The code is organised by layer:
 
 With `npm run dev` running:
 
-1. http://localhost:4200/products?cat=soda&minRating=4&sort=calories&dir=asc&size=10 — sodas rated 4 or more, fewest calories first, 10 per page ("Showing 207 of 300 products").
-2. http://localhost:4200/products?q=chocolate&brand=Hershey%27s&brand=Lindt&sort=rating&dir=desc&bsort=count&bdir=desc — a "chocolate" search narrowed to Hershey's and Lindt (84 products), highest rated first, with the brand summary sorted by product count.
-3. http://localhost:4200/product/0004900056292?cat=soda — one product's detail page, opened directly. The `cat` hint means only the soda file loads; without it, all 13 files load and are searched.
+1. http://localhost:4200/products?cat=soda&minRating=4&sort=calories&dir=asc&size=10, sodas rated 4 or more, fewest calories first, 10 per page ("Showing 207 of 300 products").
+2. http://localhost:4200/products?q=chocolate&brand=Hershey%27s&brand=Lindt&sort=rating&dir=desc&bsort=count&bdir=desc, a "chocolate" search narrowed to Hershey's and Lindt (84 products), highest rated first, with the brand summary sorted by product count.
+3. http://localhost:4200/product/0004900056292?cat=soda, one product's detail page, opened directly. The `cat` hint means only the soda file loads; without it, all 13 files load and are searched.
 
 ## 6. Example shared favorites link
 

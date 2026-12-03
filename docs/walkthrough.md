@@ -6,7 +6,7 @@ How to use it: read sections 1 to 4 for the context, 5 to 7 when you want to und
 
 **Contents**
 
-1. [The assignment](#1-the-assignment)
+1. [What the app does](#1-what-the-app-does)
 2. [The data, and what it forced](#2-the-data-and-what-it-forced)
 3. [The big idea: four kinds of state](#3-the-big-idea-four-kinds-of-state)
 4. [The architecture](#4-the-architecture)
@@ -17,60 +17,20 @@ How to use it: read sections 1 to 4 for the context, 5 to 7 when you want to und
 9. [Testing](#9-testing)
 10. [What was checked in a real browser](#10-what-was-checked-in-a-real-browser)
 11. [What is built, what remains, what to know](#11-what-is-built-what-remains-what-to-know)
-12. [SLO map](#12-slo-map)
 13. [Angular concepts used, in plain words](#13-angular-concepts-used-in-plain-words)
 14. [Running it](#14-running-it)
 
 ---
 
-## 1. The assignment
+## 1. What the app does
 
-### The course context
-
-Web Development (web development, Prof. Victor Norman, Calvin University). The project is due Wednesday Nov 11, 2026, with no clock time stated. Earlier Web Development assignments were due at 9:15 AM, so that is worth keeping in mind. The board card is #616. The assignment is built in a repo created from GitHub Classroom, `angular-grocery-catalog`.
-
-The assignment is graded against the course's Student Learning Outcomes (SLOs), not just against "does it work". The ones this assignment exercises are J1, J4A, J5A, AJ2A, T1A, T2A, SR1A, SR4A, P5 and Q1 to Q4 (section 12 says where each one shows up). The spec allows AI for the code and most of the README, with one exception: the second half of the README's state walkthrough (where state is stored, how it is passed down, which events carry it back up) must be written by you, in your own words.
-
-### What you build
-
-A single-page application that lets a user browse about 3,500 real Kroger products. Required stack: **Angular, Angular Material and TypeScript**. The data is hosted by the instructor, one JSON file per category:
+A single-page application that lets a user browse about 3,500 real Kroger products. Stack: **Angular, Angular Material and TypeScript**. The data is hosted by the course instructor, one JSON file per category:
 
 ```
 https://grocery-browser-vtn2.web.app/data/<category>.json
 ```
 
 There are 13 categories (beer, bread, chips, chocolate, cookies, fruit, meat, medication, seasonings, soda, soup, vegetables, vitamins), 3,511 products in all, about 38 MB uncompressed. Three rules about the data: never copy the files into the repo, never call the Kroger API, and never use credentials.
-
-### What the spec asks for
-
-Grouped by theme rather than in the spec's order:
-
-**The product table.** Columns: thumbnail, description, brand, category, size, rating, review count, calories per serving. It must be sortable (text and numbers), searchable by text, and filterable by at least three more things. It needs pagination and a "Showing X of Y" count.
-
-**A second table.** A brand summary table whose choices filter the product table.
-
-**The URL is the source of truth.** Sort, filters, search, category and page all live in the URL, so a copied link opens the same view and Back/Forward work. Hand-edited or hostile URLs must fall back to sensible defaults instead of breaking. Each product also has its own URL, `/product/:id`.
-
-**Favorites.**
-- Saved in localStorage.
-- The nav bar shows a live count badge.
-- A favorites view that sorts, can remove items, and has "clear all".
-- A shareable read-only URL like `/favs?fav=soda:<id>,<id>;chips:<id>`, shown under a banner, with an "Add all to my favorites" button that merges into the visitor's own list.
-
-**Component design.** This is the real point of the assignment.
-- A genuine hierarchy of components.
-- State flows down through inputs, up through outputs, and across through a shared store.
-- Only page-level containers touch services or the URL.
-- No prop drilling.
-- Reusable components don't know where their data comes from.
-
-**Quality bar.** Loading, error and empty states. No console errors or warnings. `npm install && npm run dev` must work. A `README.md` is required.
-
-### Why the component design is the point
-
-A table with sorting is easy to write as one giant component. The assignment is testing whether you can split it so that each piece of state has exactly one home, and then *explain why*. Section 3 is that explanation.
-
----
 
 ## 2. The data, and what it forced
 
@@ -1268,7 +1228,7 @@ protected readonly columns = computed(() => [
 
 The table still doesn't know what "remove" means; it reports which row was clicked, and `FavoritesPage` decides.
 
-An earlier plan was a custom `SortHeader` component shared by all tables. It was dropped for `matSort`, which already does the job and is accessible out of the box. Missing values display as a dash with a ternary in the template: `{{ row.rating === null ? '—' : (row.rating | number: '1.1-1') }}`.
+An earlier plan was a custom `SortHeader` component shared by all tables. It was dropped for `matSort`, which already does the job and is accessible out of the box. Missing values display as a dash with a ternary in the template: `{{ row.rating === null ? ', ' : (row.rating | number: '1.1-1') }}`.
 
 ### BrandSummaryTable
 
@@ -1439,7 +1399,7 @@ Run on `http://localhost:4200/products` in Chrome, with the console empty at the
 | Search | The URL did not change at 150 ms and had `q=cola` at 600 ms (the debounce). 547 products matched. |
 | Brand tick | Ticking Hershey's added `brand=Hershey%27s`, the table showed 52, and the brand table still listed all 85 brands. |
 | Back and Forward | Back restored 547 products, Forward restored 52. |
-| Paging | Next page wrote `page=2`; the range label read "26 – 50 of 3511"; Back returned to page 1. |
+| Paging | Next page wrote `page=2`; the range label read "26 to 50 of 3511"; Back returned to page 1. |
 | Favorites | Two hearts toggled: the badge read 2, the nav `aria-label` read "Favorites, 2 saved", and localStorage held two entries. A reload kept all three. |
 | Deep link | `?cat=soda&minRating=4&sort=calories&dir=asc&size=10` showed "207 of 300", only Soda rows, calories ascending (10, 10, 30 …), the right header marked sorted, and the category select showing "Soda". |
 | Hostile URL | Fell back to defaults; the `<script>` in `q` rendered inert. |
@@ -1482,7 +1442,7 @@ Every page and requirement in the spec: the models, all ten `lib/` modules, the 
 These are observations, not decisions.
 
 - **The search is a substring match where every word must match.** `cola` matches 547 products because "chocolate" contains "cola". Matching whole words or word starts would change that. Nothing has been decided.
-- **The paginator's range label has no thousands separator.** It reads "1 – 25 of 3511" while `ResultCount` reads "3,511". That's Material's default label; a custom `MatPaginatorIntl` would change it.
+- **The paginator's range label has no thousands separator.** It reads "1 to 25 of 3511" while `ResultCount` reads "3,511". That's Material's default label; a custom `MatPaginatorIntl` would change it.
 - **The `Clear filters` button also resets the category**, because category is a filter. It keeps sort and page size.
 - **Brand names containing apostrophes** appear in the URL as `%27` (`Hershey%27s`). That's correct, just not pretty.
 - **Opening a product is a button, not a link,** so it can't be opened in a new tab. A `routerLink` in the cell would allow that, at the cost of the table knowing about routes.
@@ -1495,26 +1455,6 @@ These are observations, not decisions.
 
 - On Windows, `pkill -f "ng serve"` does not stop the dev server. Find the process listening on port 4200 and stop it by id.
 - `npm run dev` fails with "Port 4200 is already in use" if an earlier `ng serve` is still running.
-
----
-
-## 12. SLO map
-
-| SLO | What it asks | Where it is exercised |
-|---|---|---|
-| J1 | `const` and `let` only | Every file. No `var` anywhere. |
-| J4A | `map`, `filter`, `reduce` | `filterProducts` (filter), `summarizeBrands` (reduce), `normalizeProduct` and `parseCategoryFile` (map, flatMap), `serializeFav` and `resolveFavorites` (reduce), `FavoritesPage.newCount` (filter). |
-| J5A | Short-circuiting, ternary, destructuring | `filterProducts` chains `&&`/`||` conditions; `summarizeBrands` destructures rows; `sortRows` and the table cells use ternaries; `FavoritesPage` uses `??` to pick the shared or own list, destructures `{ page, pageSize }` and `{ category, id }`, and `?.` for `navigator.clipboard`. |
-| AJ2A | Promises and handling rejects | `ProductDataService`: `fetch`, `await`, `try`/`catch`, `response.ok`, a failed load that becomes an error state instead of a crash, `Promise.all` in `loadAll` and `loadCategories`. `FavoritesPage.onCopyLink`: `navigator.clipboard.writeText` with `.catch` falling back, `Promise.resolve` / `Promise.reject`, and a `try`/`catch` that shows a message when copying fails. `ProductDetailPage`: `resource()` around an async lookup. |
-| T1A | Interfaces with required and optional fields | `RawProduct` (almost everything optional), `Product`, `ProductQuery`, `FavoritesQuery`, `CategoryState`, `ProductLookup`, `ResolvedFavorites<P>`, `ConfirmDialogData`. |
-| T2A | Type annotations | Every parameter and return in `models/`, `lib/` and `services/`; strict mode on. |
-| SR1A | Local, shared, URL and server state | Section 3's table, and where each lives. |
-| SR4A | Signals, computed values and effects | `FavoritesStore` (signal, computed count and keys, effect that saves); `ProductDataService`; `QueryService` (`toSignal`, `computed` with an equality check); `ProductsPage` and `FavoritesPage` (`computed`s, some with equality checks, and an `effect` that loads files); `ProductDetailPage` (`resource()`); `FilterBar` (`linkedSignal`). |
-| P5 | localStorage across sessions | `FavoritesStore` reads at startup and saves in an effect, tolerating missing, full or blocked storage. |
-| Q1 | Readable code | Small functions, clear names, comments that say why. |
-| Q2 | Modularization | `models/`, `lib/`, `services/`, `components/`, `pages/`, with pure logic kept out of Angular. |
-| Q3 | Testing | Specs for every lib file, service, component and page. 463 tests in 20 files, plus mutation checks. |
-| Q4 | Explaining unusual code | This document, `docs/design.md`, and the README (not written yet). |
 
 ---
 
