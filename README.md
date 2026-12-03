@@ -1,9 +1,13 @@
 # Grocery Catalog
 
+A single-page app for browsing about 3,500 real Kroger products, built with **Angular 22, Angular Material and TypeScript** as a course project. Products load one category file at a time from the instructor's data host. You can sort, search and filter them in tables, open any product on its own page, and keep a favorites list that survives a reload and can be shared as a link. Sort, filters, search, category and page all live in the URL, so any view can be bookmarked or shared, and Back and Forward step through changes.
+
 Built for a Web Development course taught by Prof. Victor Norman, Calvin University, Fall 2026.
 Starter code by Prof. Victor Norman: an empty repository and the product data, which loads from his data host. My work: the whole Angular app, its services, components, pages and tests.
 
-A single-page app for browsing about 3,500 real Kroger products, built with **Angular 22, Angular Material and TypeScript** as a course project. Products load one category file at a time from the instructor's data host. You can sort, search and filter them in tables, open any product on its own page, and keep a favorites list that survives a reload and can be shared as a link. Sort, filters, search, category and page all live in the URL, so any view can be bookmarked or shared, and Back and Forward step through changes.
+![The products page: filters, the brand summary and the sortable table](docs/screenshot-products.png)
+
+![One product's page](docs/screenshot-product.png)
 
 ## 1. How to run it
 

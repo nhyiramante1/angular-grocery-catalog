@@ -1,6 +1,6 @@
 # Grocery Catalog: the full walkthrough
 
-A long-form explanation of this project: what it asks for, what has been built so far, and how the code works, with the real code and the reasoning behind it. First written on Nov 10, 2026, after the Products page was finished, and brought up to date the same night after the product detail page and the favorites page were built. Every page in the spec now exists; section 11 lists what is left (the README and a commit).
+A long-form explanation of this project: what it does, what has been built so far, and how the code works, with the real code and the reasoning behind it. First written on Nov 10, 2026, after the Products page was finished, and brought up to date the same night after the product detail page and the favorites page were built. Every page in the spec now exists; section 11 lists what is left (the README and a commit).
 
 How to use it: read sections 1 to 4 for the context, 5 to 7 when you want to understand a file, and 8 to 11 for how the pieces move together, how it was tested, and what is left. Every code block comes from the repository. Some are shortened or reflowed to fit (`// …` marks lines left out, and a few type annotations or variable names are trimmed), so check the file itself when exact wording matters.
 
